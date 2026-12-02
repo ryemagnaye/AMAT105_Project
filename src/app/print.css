@@ -1,0 +1,57 @@
+/* Dedicated print styles for lu. complete mathematical solutions */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-matrix-table {
+    border-collapse: collapse;
+    margin: 6pt 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9pt;
+  }
+
+  .print-matrix-table td {
+    padding: 2pt 6pt;
+    text-align: right;
+    border: 0.5pt solid #d4d4d8;
+  }
+
+  .katex-display {
+    overflow: visible !important;
+    margin: 6pt 0 !important;
+  }
+}
