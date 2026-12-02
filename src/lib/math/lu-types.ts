@@ -1,7 +1,7 @@
 import type { DeterminantResult } from "./determinant";
 import type { NumericalWarning } from "./numerical-safety";
 
-export type DecompositionMethod = "cmsc150" | "partial_pivoting";
+export type DecompositionMethod = "no_pivoting" | "partial_pivoting";
 
 export interface PivotSwapOperation {
   readonly type: "pivot_swap";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { decomposeCMSC150 } from "@/lib/math/lu-decomposition";
+import { decomposeWithoutPivoting } from "@/lib/math/lu-decomposition";
 import { decomposePartialPivoting } from "@/lib/math/lu-pivoting";
 import type { DecompositionMethod, LUDecompositionResult } from "@/lib/math/lu-types";
 import { verifyLUDecomposition, type VerificationResult } from "@/lib/math/verification";
@@ -71,7 +71,7 @@ export function useComputationWorker() {
           const result =
             method === "partial_pivoting"
               ? decomposePartialPivoting(data, n, { recordHistory, recordCheckpoints })
-              : decomposeCMSC150(data, n, { recordHistory, recordCheckpoints });
+              : decomposeWithoutPivoting(data, n, { recordHistory, recordCheckpoints });
           const verification =
             runVerification && result.status === "success"
               ? verifyLUDecomposition(result.A, result.L, result.U, result.perm, n)
@@ -144,7 +144,7 @@ export function useComputationWorker() {
           const result =
             method === "partial_pivoting"
               ? decomposePartialPivoting(data, n, { recordHistory, recordCheckpoints })
-              : decomposeCMSC150(data, n, { recordHistory, recordCheckpoints });
+              : decomposeWithoutPivoting(data, n, { recordHistory, recordCheckpoints });
           const verification =
             runVerification && result.status === "success"
               ? verifyLUDecomposition(result.A, result.L, result.U, result.perm, n)

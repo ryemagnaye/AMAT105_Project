@@ -69,11 +69,11 @@ export function generateRandomMatrixStrings(
 
 export const MATRIX_EXAMPLES: MatrixExample[] = [
   {
-    id: "cmsc150",
-    name: "CMSC 150 Lab Example (3×3)",
+    id: "ics-uplb",
+    name: "ICS UPLB Worked Example (3×3)",
     category: "academic",
     dimension: 3,
-    description: "Worked example from CMSC 150 Laboratory Topic 3 (det ≈ 210.252).",
+    description: "Worked example from Institute of Computer Science, UPLB (det = 210.353).",
     generate: () => [
       ["3", "-0.1", "-0.2"],
       ["0.1", "7", "-0.3"],
@@ -192,7 +192,7 @@ export const MATRIX_EXAMPLES: MatrixExample[] = [
     name: "Zero Pivot / Partial Pivoting (2×2)",
     category: "edge",
     dimension: 2,
-    description: "Stops on zero pivot in CMSC 150 mode; succeeds with Partial Pivoting (det = -2).",
+    description: "Stops on zero pivot without pivoting; succeeds with Partial Pivoting (det = -2).",
     generate: () => [
       ["0", "2"],
       ["1", "3"],

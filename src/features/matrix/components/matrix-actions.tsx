@@ -218,7 +218,7 @@ export function MatrixActions({
           }}
           className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--brand-soft-lime)] px-3 text-xs font-bold text-[var(--brand-forest)] transition-colors hover:bg-[var(--brand-lime)]"
         >
-          CMSC 150 Example
+          Worked Example (3×3)
         </button>
 
         <button

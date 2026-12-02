@@ -14,7 +14,7 @@ const TOPICS = [
   },
   {
     title: "Forward Elimination & Pivot Elements",
-    body: "Starting from U = A and L = I, forward elimination processes each pivot column i = 1, ..., n − 1. The diagonal entry U[i, i] is the pivot element. In the default CMSC 150 method without pivoting, if U[i, i] = 0, elimination stops immediately because division by zero is undefined.",
+    body: "Starting from U = A and L = I, forward elimination processes each pivot column i = 1, ..., n − 1. The diagonal entry U[i, i] is the pivot element. In the default forward elimination method without pivoting, if U[i, i] = 0, elimination stops immediately because division by zero is undefined.",
   },
   {
     title: "Elimination Multipliers & Normalized Rows",
@@ -56,7 +56,7 @@ export function EducationalReference() {
                 Understanding LU Decomposition
               </h2>
               <p className="text-sm text-[var(--text-secondary)]">
-                Academic reference based on CMSC 150 Laboratory Topic 3 & Chapra and Canale (2021)
+                Academic reference: Institute of Computer Science, UPLB &amp; Chapra and Canale (2021)
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ export function EducationalReference() {
               </h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[var(--text-secondary)]">
                 <li>
-                  CMSC 150 Numerical and Symbolic Computation — Laboratory Topic 3: LU Decomposition.
+                  Institute of Computer Science, UPLB — Numerical and Symbolic Computation: LU Decomposition.
                 </li>
                 <li>
                   Chapra, S. C., &amp; Canale, R. P. (2021). <em>Numerical Methods for Engineers</em> (8th ed.). McGraw-Hill.

@@ -16,7 +16,7 @@ export function Header() {
             lu<span className="text-[var(--brand-emerald)]">.</span>
           </span>
           <span className="hidden rounded-full bg-[var(--brand-soft-lime)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand-forest)] sm:inline-block">
-            CMSC 150
+            ICS · UPLB
           </span>
         </a>
 

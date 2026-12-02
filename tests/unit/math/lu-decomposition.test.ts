@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decomposeCMSC150 } from "@/lib/math/lu-decomposition";
+import { decomposeWithoutPivoting } from "@/lib/math/lu-decomposition";
 import { decomposePartialPivoting } from "@/lib/math/lu-pivoting";
 import { from2DArray } from "@/lib/math/matrix-storage";
 import { verifyLUDecomposition } from "@/lib/math/verification";
@@ -8,14 +8,14 @@ import { generateDeterministicDiagonallyDominant } from "@/features/matrix/const
 import { parseMatrixNumber } from "@/lib/parsers/number-parser";
 
 describe("LU Decomposition Engine", () => {
-  it("computes the CMSC 150 Laboratory Topic 3 worked example accurately", () => {
+  it("computes the Institute of Computer Science, UPLB worked example accurately", () => {
     const A = from2DArray([
       [3, -0.1, -0.2],
       [0.1, 7, -0.3],
       [0.3, -0.2, 10],
     ]);
 
-    const res = decomposeCMSC150(A.data, 3);
+    const res = decomposeWithoutPivoting(A.data, 3);
     expect(res.status).toBe("success");
     expect(res.rowExchanges).toBe(0);
     expect(res.totalEliminationOps).toBe(3);
@@ -43,7 +43,7 @@ describe("LU Decomposition Engine", () => {
 
   it("handles 1×1 matrices", () => {
     const A = from2DArray([[42]]);
-    const res = decomposeCMSC150(A.data, 1);
+    const res = decomposeWithoutPivoting(A.data, 1);
     expect(res.status).toBe("success");
     expect(res.L[0]).toBe(1);
     expect(res.U[0]).toBe(42);
@@ -51,16 +51,16 @@ describe("LU Decomposition Engine", () => {
     expect(res.operations).toHaveLength(0);
   });
 
-  it("stops on zero pivot in CMSC 150 mode and succeeds with partial pivoting", () => {
+  it("stops on zero pivot without pivoting and succeeds with partial pivoting", () => {
     const A = from2DArray([
       [0, 2],
       [1, 3],
     ]);
 
-    const cmscRes = decomposeCMSC150(A.data, 2);
-    expect(cmscRes.status).toBe("zero_pivot");
-    expect(cmscRes.stoppedAt).toEqual({ stage: 0, pivotRow: 0, pivotCol: 0 });
-    expect(cmscRes.warnings.some((w) => w.code === "ZERO_PIVOT")).toBe(true);
+    const noPivRes = decomposeWithoutPivoting(A.data, 2);
+    expect(noPivRes.status).toBe("zero_pivot");
+    expect(noPivRes.stoppedAt).toEqual({ stage: 0, pivotRow: 0, pivotCol: 0 });
+    expect(noPivRes.warnings.some((w) => w.code === "ZERO_PIVOT")).toBe(true);
 
     const pivRes = decomposePartialPivoting(A.data, 2);
     expect(pivRes.status).toBe("success");
@@ -78,7 +78,7 @@ describe("LU Decomposition Engine", () => {
       [2, 4],
     ]);
 
-    const res = decomposeCMSC150(A.data, 2);
+    const res = decomposeWithoutPivoting(A.data, 2);
     expect(res.status).toBe("success");
     expect(res.determinant?.value).toBe(0);
     expect(res.determinant?.isSingular).toBe(true);
@@ -93,12 +93,12 @@ describe("LU Decomposition Engine", () => {
       [1e-14, 1],
       [1, 1],
     ]);
-    const res = decomposeCMSC150(A.data, 2);
+    const res = decomposeWithoutPivoting(A.data, 2);
     expect(res.status).toBe("success");
     expect(res.warnings.some((w) => w.code === "NEAR_ZERO_PIVOT")).toBe(true);
   });
 
-  it("reconstructs intermediate operation states accurately for both CMSC 150 and Partial Pivoting", () => {
+  it("reconstructs intermediate operation states accurately for both standard and partial pivoting", () => {
     const A = from2DArray([
       [1, 2, 3],
       [4, 5, 6],
@@ -139,7 +139,7 @@ describe("LU Decomposition Engine", () => {
       }
     }
 
-    const res = decomposeCMSC150(data, 100);
+    const res = decomposeWithoutPivoting(data, 100);
     expect(res.status).toBe("success");
     expect(res.totalEliminationOps).toBe(4950);
 

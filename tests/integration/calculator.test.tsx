@@ -4,7 +4,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { CalculatorWorkspace } from "@/features/calculator/components/calculator-workspace";
 
 describe("CalculatorWorkspace Integration", () => {
-  it("calculates the default CMSC 150 example and renders L, U, determinant, and verification", async () => {
+  it("calculates the default worked example and renders L, U, determinant, and verification", async () => {
     render(<CalculatorWorkspace />);
 
     expect(screen.getByText("Your solution starts here.")).toBeInTheDocument();

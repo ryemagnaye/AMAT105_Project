@@ -18,12 +18,13 @@ function getCheckpointInterval(n: number): number {
 }
 
 /**
- * CMSC 150 Laboratory Topic 3: LU Decomposition (Forward Gaussian Elimination without Pivoting).
+ * LU Decomposition (Forward Gaussian Elimination without Pivoting).
+ * Based on the Institute of Computer Science, UPLB Numerical and Symbolic Computation method.
  *
  * Computes A = LU where L is unit lower triangular and U is upper triangular.
- * Preserves the exact zero-pivot stopping behavior from the laboratory handout.
+ * Preserves exact zero-pivot stopping behavior.
  */
-export function decomposeCMSC150(
+export function decomposeWithoutPivoting(
   inputA: Float64Array,
   n: number,
   options: LUDecompositionOptions = {}
@@ -33,7 +34,7 @@ export function decomposeCMSC150(
   if (!validation.valid) {
     return {
       status: "error",
-      method: "cmsc150",
+      method: "no_pivoting",
       n,
       A: new Float64Array(inputA),
       L: new Float64Array(0),
@@ -82,7 +83,7 @@ export function decomposeCMSC150(
     if (options.shouldCancel?.()) {
       return {
         status: "cancelled",
-        method: "cmsc150",
+        method: "no_pivoting",
         n,
         A,
         L,
@@ -104,7 +105,7 @@ export function decomposeCMSC150(
       warnings.push({
         code: "ZERO_PIVOT",
         severity: "error",
-        message: `Zero pivot encountered at U[${i + 1}, ${i + 1}]. The CMSC 150 method cannot continue without a row exchange.`,
+        message: `Zero pivot encountered at U[${i + 1}, ${i + 1}]. Forward elimination without pivoting cannot continue without a row exchange.`,
         stage: i,
         row: i,
         col: i,
@@ -112,7 +113,7 @@ export function decomposeCMSC150(
 
       return {
         status: "zero_pivot",
-        method: "cmsc150",
+        method: "no_pivoting",
         n,
         A,
         L,
@@ -214,7 +215,7 @@ export function decomposeCMSC150(
 
   return {
     status: "success",
-    method: "cmsc150",
+    method: "no_pivoting",
     n,
     A,
     L,

@@ -8,7 +8,7 @@ An interactive numerical computation workspace for understanding and solving LU 
 
 ## Features
 
-- **CMSC 150 Standard Algorithm (`A = LU`)**: Implements forward Gaussian elimination without pivoting, preserving exact zero-pivot stopping behavior, elimination multipliers, normalized rows, and elementary row operations.
+- **Standard Algorithm (`A = LU`)**: Implements forward Gaussian elimination without pivoting (based on the Institute of Computer Science, UPLB reference), preserving exact zero-pivot stopping behavior, elimination multipliers, normalized rows, and elementary row operations.
 - **Partial Pivoting (`PA = LU`)**: Clearly labeled alternative method with row exchanges, permutation matrix $P$, and sign-adjusted determinant calculation.
 - **Dynamic $n \times n$ Dimensions**: Supports arbitrary square matrices including $1 \times 1$, $3 \times 3$, $10 \times 10$, $50 \times 50$, $100 \times 100$, and tested up to $1000 \times 1000$.
 - **Multiple Input Methods**:
@@ -106,5 +106,5 @@ vercel --prod
 
 ## Academic References
 
-- CMSC 150 Numerical and Symbolic Computation — Laboratory Topic 3: LU Decomposition.
+- Institute of Computer Science, UPLB — Numerical and Symbolic Computation: LU Decomposition.
 - Chapra, S. C., & Canale, R. P. (2021). *Numerical Methods for Engineers* (8th ed.). McGraw-Hill.

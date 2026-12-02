@@ -4,9 +4,9 @@
 `lu.` ("Break it down. Solve it simply.") is a production-ready, single-page LU Decomposition Calculator built with Next.js (App Router), TypeScript (strict mode), Tailwind CSS, and browser-based numerical computation.
 
 ## Mathematical Accuracy & Source of Truth
-- Primary academic reference: **CMSC 150 Laboratory Topic 3: LU Decomposition**.
+- Primary academic reference: **Institute of Computer Science, UPLB — Numerical and Symbolic Computation (LU Decomposition)**.
 - Default algorithm: **Forward Gaussian Elimination without pivoting** (`A = LU`), where `L` is unit lower triangular and `U` is upper triangular.
-- Preserve zero-pivot stopping behavior in the default CMSC 150 mode; never silently swap rows.
+- Preserve zero-pivot stopping behavior in the default without-pivoting mode; never silently swap rows.
 - Provide **Partial Pivoting** (`PA = LU`) as a clearly labeled alternative method.
 - Use 0-based indexing internally in TypeScript and 1-based indexing in all mathematical displays.
 - Never round intermediate calculations; use full `Float64Array` (IEEE 754 double precision) internally and round only for display/export.

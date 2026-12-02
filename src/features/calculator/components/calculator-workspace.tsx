@@ -59,7 +59,7 @@ export function CalculatorWorkspace() {
   const [redoStack, setRedoStack] = useState<string[][][]>([]);
 
   const [activeTab, setActiveTab] = useState<InputTab>("manual");
-  const [method, setMethod] = useState<DecompositionMethod>("cmsc150");
+  const [method, setMethod] = useState<DecompositionMethod>("no_pivoting");
   const [precision, setPrecision] = useState<number>(6);
   const [displayFormat, setDisplayFormat] = useState<NumberDisplayFormat>("auto");
   const [detailLevel, setDetailLevel] = useState<SolutionDetailLevel>("full");
@@ -227,7 +227,7 @@ export function CalculatorWorkspace() {
       <section className="no-print mb-8 border-b border-[var(--border-subtle)] pb-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--brand-forest)]">
           <span className="h-2 w-2 rounded-full bg-[var(--brand-lime)] ring-2 ring-[var(--brand-forest)]" />
-          CMSC 150 · Numerical and Symbolic Computation
+          Institute of Computer Science, UPLB · Numerical and Symbolic Computation
         </div>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--brand-forest)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
           LU decomposition, made simple.
@@ -350,7 +350,7 @@ export function CalculatorWorkspace() {
                   }}
                   className="mt-1 h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 text-xs font-semibold"
                 >
-                  <option value="cmsc150">CMSC 150 (No Pivoting)</option>
+                  <option value="no_pivoting">Standard (No Pivoting)</option>
                   <option value="partial_pivoting">Partial Pivoting (PA = LU)</option>
                 </select>
               </div>
@@ -516,7 +516,7 @@ export function CalculatorWorkspace() {
                       </h2>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">
                         At stage {result.stoppedAt.stage + 1}, pivot U[{result.stoppedAt.pivotRow + 1},{" "}
-                        {result.stoppedAt.pivotCol + 1}] = 0. The CMSC 150 method cannot continue without a row exchange. You can inspect the completed steps below or retry using partial pivoting.
+                        {result.stoppedAt.pivotCol + 1}] = 0. Forward elimination without pivoting cannot continue without a row exchange. You can inspect the completed steps below or retry using partial pivoting.
                       </p>
                     </div>
                   </div>

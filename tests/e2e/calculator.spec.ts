@@ -6,7 +6,7 @@ const screenshotDir = path.resolve(process.cwd(), "docs/screenshots");
 fs.mkdirSync(screenshotDir, { recursive: true });
 
 test.describe("lu. Visual, CSS, Functional & Responsive E2E", () => {
-  test("verifies computed Tailwind CSS, 3x3 matrix alignment, CMSC 150 solution, and 100x100 on desktop", async ({
+  test("verifies computed Tailwind CSS, 3x3 matrix alignment, worked example solution, and 100x100 on desktop", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -46,7 +46,7 @@ test.describe("lu. Visual, CSS, Functional & Responsive E2E", () => {
 
     await page.screenshot({ path: path.join(screenshotDir, "desktop-empty.png") });
 
-    // 3. Calculate default CMSC 150 example
+    // 3. Calculate default worked example
     await calcBtn.click();
     await expect(page.getByText(/Decomposition verified/i)).toBeVisible();
     await expect(page.getByText("210.353").first()).toBeVisible();

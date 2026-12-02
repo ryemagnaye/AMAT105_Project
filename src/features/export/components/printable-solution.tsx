@@ -100,8 +100,8 @@ export function PrintableSolution({
         </h1>
         <p style={{ fontSize: "9.5pt", color: "#3f3f46", margin: "4pt 0 0 0" }}>
           Dimension: {n} × {n} · Method:{" "}
-          {method === "cmsc150"
-            ? "CMSC 150 Forward Gaussian Elimination (A = LU)"
+          {method === "no_pivoting"
+            ? "Forward Gaussian Elimination without Pivoting (A = LU)"
             : "Partial Pivoting (PA = LU)"}{" "}
           · Precision: {precision} ({format}) · Duration: {formatDuration(result.durationMs)}
         </p>

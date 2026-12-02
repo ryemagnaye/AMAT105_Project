@@ -97,8 +97,8 @@ export function SolutionPanel({
             Step-by-Step Mathematical Solution
           </h2>
           <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            {method === "cmsc150"
-              ? "CMSC 150 Forward Gaussian Elimination (A = LU)"
+            {method === "no_pivoting"
+              ? "Forward Gaussian Elimination without Pivoting (A = LU)"
               : "LU Decomposition with Partial Pivoting (PA = LU)"}{" "}
             · {operations.length.toLocaleString()} recorded operations
           </p>

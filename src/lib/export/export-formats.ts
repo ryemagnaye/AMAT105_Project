@@ -115,8 +115,8 @@ export function generateFullSolutionText(
   const { n, method } = result;
   const includeMatrices = options.includeIntermediateMatrices ?? n <= 12;
   const methodLabel =
-    method === "cmsc150"
-      ? "CMSC 150 — Forward Gaussian Elimination without Pivoting (A = LU)"
+    method === "no_pivoting"
+      ? "Forward Gaussian Elimination without Pivoting (A = LU)"
       : "Partial Pivoting (PA = LU)";
 
   const lines: string[] = [

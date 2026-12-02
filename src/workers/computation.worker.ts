@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-import { decomposeCMSC150 } from "@/lib/math/lu-decomposition";
+import { decomposeWithoutPivoting } from "@/lib/math/lu-decomposition";
 import { decomposePartialPivoting } from "@/lib/math/lu-pivoting";
 import { verifyLUDecomposition } from "@/lib/math/verification";
 import type { WorkerRequest, WorkerResponse } from "@/types/worker.types";
@@ -31,7 +31,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
     const result =
       method === "partial_pivoting"
         ? decomposePartialPivoting(data, n, options)
-        : decomposeCMSC150(data, n, options);
+        : decomposeWithoutPivoting(data, n, options);
 
     let verification = null;
     if (runVerification && result.status === "success") {

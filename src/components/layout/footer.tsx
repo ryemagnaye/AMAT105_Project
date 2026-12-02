@@ -16,7 +16,7 @@ export function Footer() {
           </p>
         </div>
         <p className="text-xs font-medium text-[var(--text-secondary)]">
-          CMSC 150 · Numerical and Symbolic Computation
+          Institute of Computer Science, UPLB · Numerical and Symbolic Computation
         </p>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-import { decomposeCMSC150 } from "../../src/lib/math/lu-decomposition";
+import { decomposeWithoutPivoting } from "../../src/lib/math/lu-decomposition";
 import { verifyLUDecomposition } from "../../src/lib/math/verification";
 
 function buildDeterministicMatrix(n: number): Float64Array {
@@ -29,7 +29,7 @@ console.log("Dim\tOps\t\tDecompose (ms)\tVerify (ms)\tVerified\tRelResidual");
 
 for (const n of dimensions) {
   const A = buildDeterministicMatrix(n);
-  const res = decomposeCMSC150(A, n, {
+  const res = decomposeWithoutPivoting(A, n, {
     recordHistory: n <= 500,
     recordCheckpoints: n <= 200,
   });
