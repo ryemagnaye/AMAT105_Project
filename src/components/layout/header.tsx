@@ -20,22 +20,22 @@ export function Header() {
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="flex items-center gap-4 sm:gap-7">
+        <nav aria-label="Primary navigation" className="flex items-center gap-2.5 sm:gap-7">
           <a
             href="#calculator"
-            className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)]"
+            className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)] sm:text-sm"
           >
             Calculator
           </a>
           <a
             href="#solution"
-            className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)]"
+            className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)] sm:text-sm"
           >
             How It Works
           </a>
           <a
             href="#reference"
-            className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)]"
+            className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-forest)] sm:text-sm"
           >
             Reference
           </a>

@@ -25,16 +25,26 @@ An interactive numerical computation workspace for understanding and solving LU 
 
 - **Frontend**: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, Lucide React
 - **Math & Performance**: Contiguous `Float64Array` storage, Web Workers (`src/workers/computation.worker.ts`), checkpointed operation history, 2D virtualized grids, KaTeX
-- **File & OCR**: `tesseract.js`, `pdfjs-dist`, `papaparse`, `xlsx` (all heavy libraries lazy-loaded)
-- **Testing**: Vitest, React Testing Library, Playwright
+- **File & OCR**: `tesseract.js`, `pdfjs-dist`, `papaparse`, `read-excel-file` (all heavy libraries lazy-loaded; `read-excel-file` replaces `xlsx` to eliminate high-severity SheetJS advisories)
+- **Testing**: Vitest 5, React Testing Library, Playwright
 
 ---
 
 ## Getting Started
 
+Requires **Node.js >= 20.9.0** (tested on Node.js `v24.16.0`).
+
+### Local Development
 ```bash
 npm ci
 npm run dev
+```
+
+### Production Build & Local Production Server
+Always run `npm run build` before `npm run start`:
+```bash
+npm run build
+npm run start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.

@@ -243,7 +243,7 @@ export function CalculatorWorkspace() {
         className="no-print grid gap-6 lg:grid-cols-12 lg:items-start"
       >
         {/* Left Column: Input + Settings */}
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4">
             {/* Input Method Tabs */}
             <div
@@ -438,7 +438,7 @@ export function CalculatorWorkspace() {
         </div>
 
         {/* Right Column: Results, Determinant, Verification, Export */}
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           {/* Computing Progress State */}
           {isComputing && progress && (
             <div className="rounded-xl border border-[var(--brand-forest)]/30 bg-[var(--bg-surface)] p-6 space-y-3">

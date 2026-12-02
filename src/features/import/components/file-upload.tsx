@@ -14,9 +14,9 @@ const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB safeguard
 export function FileUpload({ onImportMatrix }: FileUploadProps) {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [fileMeta, setFileMeta] = useState<{ name: string; type: string; size: number } | null>(null);
+  const [sheetsData, setSheetsData] = useState<Array<{ sheet: string; data: unknown[][] }>>([]);
   const [sheetNames, setSheetNames] = useState<string[]>([]);
   const [selectedSheet, setSelectedSheet] = useState<string>("");
-  const [xlsxWorkbook, setXlsxWorkbook] = useState<unknown>(null);
 
   const [pdfPageCount, setPdfPageCount] = useState<number>(0);
   const [selectedPdfPage, setSelectedPdfPage] = useState<number>(1);
@@ -47,13 +47,17 @@ export function FileUpload({ onImportMatrix }: FileUploadProps) {
     setValidationMessages(msgs);
   };
 
-  const handleXlsxSheet = async (wb: unknown, sheetName: string) => {
-    const XLSX = await import("xlsx");
-    const workbook = wb as import("xlsx").WorkBook;
-    const sheet = workbook.Sheets[sheetName];
-    if (!sheet) return;
-    const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "" });
-    const stringRows = rows.map((row) => row.map((cell) => String(cell ?? "").trim()));
+  const handleXlsxSheet = (sheets: Array<{ sheet: string; data: unknown[][] }>, sheetName: string) => {
+    const found = sheets.find((s) => s.sheet === sheetName);
+    if (!found) return;
+    if (found.data.length > 1000) {
+      setValidationMessages(["Worksheet exceeds the 1000-row browser matrix safeguard."]);
+      setPreviewGrid(null);
+      return;
+    }
+    const stringRows = found.data.map((row) =>
+      row.slice(0, 1000).map((cell) => (cell === null || cell === undefined ? "" : String(cell).trim()))
+    );
     load2DPreview(stringRows);
   };
 
@@ -110,18 +114,33 @@ export function FileUpload({ onImportMatrix }: FileUploadProps) {
         } else {
           load2DPreview(arr.map((r: unknown[]) => r.map((c) => String(c))));
         }
-      } else if (ext === "xlsx" || ext === "xls") {
+      } else if (ext === "xlsx") {
         const buf = await file.arrayBuffer();
-        const XLSX = await import("xlsx");
-        const wb = XLSX.read(buf, { type: "array" });
-        setXlsxWorkbook(wb);
-        setSheetNames(wb.SheetNames);
-        if (wb.SheetNames.length > 0) {
-          setSelectedSheet(wb.SheetNames[0]);
-          await handleXlsxSheet(wb, wb.SheetNames[0]);
+        const header = new Uint8Array(buf.slice(0, 4));
+        const isZip = header[0] === 0x50 && header[1] === 0x4b && header[2] === 0x03 && header[3] === 0x04;
+        if (!isZip) {
+          setValidationMessages(["Invalid XLSX file signature. Expected a valid Office Open XML (.xlsx) archive."]);
+          return;
+        }
+        const { default: readXlsxFile } = await import("read-excel-file/browser");
+        const sheets = await readXlsxFile(buf);
+        const limitedSheets = sheets.slice(0, 50);
+        setSheetsData(limitedSheets);
+        const names = limitedSheets.map((s) => s.sheet);
+        setSheetNames(names);
+        if (names.length > 0) {
+          setSelectedSheet(names[0]);
+          handleXlsxSheet(limitedSheets, names[0]);
+        } else {
+          setValidationMessages(["No worksheets found in the uploaded XLSX file."]);
         }
       } else if (ext === "pdf") {
         const buf = await file.arrayBuffer();
+        const sig = new TextDecoder().decode(buf.slice(0, 5));
+        if (sig !== "%PDF-") {
+          setValidationMessages(["Invalid PDF file signature."]);
+          return;
+        }
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
         const doc = await pdfjs.getDocument({ data: buf }).promise;
@@ -169,7 +188,7 @@ export function FileUpload({ onImportMatrix }: FileUploadProps) {
         <input
           ref={fileRef}
           type="file"
-          accept=".txt,.csv,.tsv,.json,.xlsx,.xls,.pdf"
+          accept=".txt,.csv,.tsv,.json,.xlsx,.pdf"
           className="sr-only"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -199,7 +218,7 @@ export function FileUpload({ onImportMatrix }: FileUploadProps) {
                 value={selectedSheet}
                 onChange={(e) => {
                   setSelectedSheet(e.target.value);
-                  handleXlsxSheet(xlsxWorkbook, e.target.value);
+                  handleXlsxSheet(sheetsData, e.target.value);
                 }}
                 className="h-7 rounded border border-[var(--border-subtle)] bg-white px-2 text-xs"
               >

@@ -3,6 +3,8 @@
 @import "./print.css";
 
 :root {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --bg-page: #f8faf7;
   --bg-surface: #ffffff;
   --bg-surface-muted: #f2f5f0;
