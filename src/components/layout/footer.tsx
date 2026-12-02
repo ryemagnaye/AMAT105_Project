@@ -16,7 +16,7 @@ export function Footer() {
           </p>
         </div>
         <p className="text-xs font-medium text-[var(--text-secondary)]">
-          Institute of Computer Science, UPLB · Numerical and Symbolic Computation
+          Numerical &amp; Linear Algebra Workspace
         </p>
       </div>
     </footer>

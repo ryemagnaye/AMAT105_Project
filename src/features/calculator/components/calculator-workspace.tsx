@@ -225,11 +225,7 @@ export function CalculatorWorkspace() {
     <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8">
       {/* Compact Hero */}
       <section className="no-print mb-8 border-b border-[var(--border-subtle)] pb-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--brand-forest)]">
-          <span className="h-2 w-2 rounded-full bg-[var(--brand-lime)] ring-2 ring-[var(--brand-forest)]" />
-          Institute of Computer Science, UPLB · Numerical and Symbolic Computation
-        </div>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--brand-forest)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--brand-forest)] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
           LU decomposition, made simple.
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)] sm:text-base">
